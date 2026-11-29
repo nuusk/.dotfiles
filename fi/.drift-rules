@@ -1,0 +1,20 @@
+# Drift rules for fi, read by scripts/drift.sh (format documented there).
+sanitize-hooks .claude/settings.json
+
+ignore .claude/hooks/pikmin/muted
+ignore .local/bin/env
+ignore .local/bin/env.fish
+
+# Installed from the private scripts repo.
+ignore .local/bin/wiki-sync
+ignore .local/bin/vault-art
+
+# Differs from the green_static bundle on purpose.
+bundle-skip .config/hypr/wallpaper.conf  this machine's wallpaper collection
+bundle-skip .config/waybar/config        claude-sounds and wiki-sync modules
+bundle-skip .config/waybar/style.css     claude-sounds and wiki-sync modules
+
+# Claude Code state, private notes and skill links: not part of the snapshot.
+ignore .claude/history.jsonl
+ignore .claude/CLAUDE.md
+ignore .claude/skills/*

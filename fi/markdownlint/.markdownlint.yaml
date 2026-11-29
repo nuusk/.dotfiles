@@ -1,0 +1,2 @@
+# Global markdownlint rules (used by nvim-lint via --config)
+MD013: false # line length: prose is soft-wrapped
