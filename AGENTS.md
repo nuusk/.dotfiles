@@ -37,21 +37,19 @@ After changing any config on a machine:
 
 To sync another machine: `git pull`, review the diff, then copy over only what applies. Machine-specific values such as monitor layouts stay in that host's snapshot.
 
-Drift check, run from the repo root with `h=<host>`:
+Drift check: `scripts/drift.sh <host>`. It is read-only and prints only file names, sorted into CHANGED, MISSING, NEW, BUNDLE, LEAK, SANITIZED and IGNORED; it exits 1 when anything needs review. The script's header documents each category and rule.
 
-```bash
-git ls-files "$h" | while read -r f; do r=${f#"$h"/}
-  case "$r" in README.md|.claude/settings.hooks.json) continue;; .config/*|.local/*|.claude/*) t=~/$r;; *) t=~/.config/$r;; esac
-  [ -e "$t" ] || { echo "MISSING $r"; continue; }
-  cmp -s "$f" "$t" || echo "DIFF $r"
-done
-```
+Its rules say which differences are intentional:
 
-This only compares tracked files. Check for new live files separately, with `diff -rq "$h/<dir>" ~/.config/<dir>`.
+- `<host>/.drift-rules`: this machine's sanitized files, ignored paths and host-specific differences from the bundle.
+- `<bundle>/.drift-rules`: files the bundle's theme switcher rewrites, for every host.
+- `~/.config/dotfiles-drift.local`: private ignores, plus `secret` terms that the LEAK check searches the whole repo for. It is never committed, and nothing from it is named in the repo.
+
+When you add a sanitized, ignored or deliberately different file, add its rule in the same change. A missing rule shows up as a false CHANGED, NEW or BUNDLE line.
 
 ## Never commit
 
-Secrets, tokens, credentials, API keys, private keys, account IDs, histories, caches, `node_modules`, or backups. Sanitize instead, as `mipha/opencode/` does, and document the manual setup in a README.
+Secrets, tokens, credentials, API keys, private keys, account IDs, histories, caches, `node_modules`, or backups. Sanitize instead, and document the manual setup in a README.
 
 Enable the pre-push scanner once per clone:
 

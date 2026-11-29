@@ -11,6 +11,16 @@
             "async": true
           }
         ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/guidelines/guidelines.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

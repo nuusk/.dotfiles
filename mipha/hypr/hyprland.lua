@@ -62,7 +62,7 @@ hl.config({
     },
     decoration = {
         rounding = 4,
-        rounding_power = 0,
+        rounding_power = 1,
         dim_around = 0.22,
         active_opacity = theme.active_opacity,
         inactive_opacity = theme.inactive_opacity,

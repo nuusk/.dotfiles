@@ -33,6 +33,7 @@ window#waybar {
 #custom-theme,
 #custom-dunst,
 #custom-claude-sounds,
+#custom-wiki-sync,
 #custom-mic-mute,
 #custom-recording,
 #clock,
@@ -197,4 +198,16 @@ window#waybar {
 #custom-claude-sounds.muted {
     background-image: url("claude-muted.svg");
     opacity: 0.6;
+}
+
+#custom-wiki-sync {
+    opacity: 0.7;
+}
+
+#custom-wiki-sync.conflict,
+#custom-wiki-sync.error {
+    opacity: 1;
+    color: @red;
+    background: @red-soft;
+    font-weight: 700;
 }

@@ -1,0 +1,17 @@
+# Drift rules for the green_static bundle, read by scripts/drift.sh for every host that uses it.
+# green-static/toggle-theme.sh rewrites these on every theme or accent switch, so the live files
+# hold the current mode and accent while the bundle ships the light defaults.
+bundle-skip .config/hypr/theme.conf
+bundle-skip .config/hypr/accent.lua
+bundle-skip .config/waybar/theme.css
+bundle-skip .config/kitty/theme.conf
+bundle-skip .config/wofi/theme.css
+bundle-skip .config/wofi/style.css
+bundle-skip .config/gtk-3.0/theme.css
+bundle-skip .config/gtk-4.0/theme.css
+bundle-skip .config/gtk-3.0/settings.ini
+bundle-skip .config/gtk-4.0/settings.ini
+bundle-skip .config/dunst/dunstrc
+bundle-skip .config/kdeglobals
+bundle-skip .config/green-static/accent
+bundle-skip .config/green-static/current

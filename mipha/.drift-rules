@@ -1,0 +1,21 @@
+# Drift rules for mipha, read by scripts/drift.sh (format documented there).
+# Paths are live paths relative to $HOME. Anything private goes in ~/.config/dotfiles-drift.local instead.
+
+# Files committed in sanitized form.
+sanitize-home  .config/bash/bash_profile
+sanitize-hooks .claude/settings.json
+
+# Untracked on purpose: backups, runtime state, generated files.
+ignore *.backup
+ignore *.backu
+ignore .config/green-static/backups/*
+ignore .claude/hooks/pikmin/muted
+ignore .local/bin/env
+ignore .local/bin/env.fish
+ignore .local/share/applications/*
+
+# Differs from the green_static bundle on purpose.
+bundle-skip .config/hypr/hyprland.lua    loads hyprmon, this machine's monitor profile
+bundle-skip .config/hypr/wallpaper.conf  this machine's wallpaper collection
+bundle-skip .config/waybar/config        claude-sounds module, needs the Claude Code hook
+bundle-skip .config/waybar/style.css     claude-sounds module

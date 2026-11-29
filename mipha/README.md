@@ -1,7 +1,7 @@
 # Mipha workstation snapshot
 
 Copy the application directories (bash, dunst, green-static, hypr, kitty,
-nvim, waybar, and wofi) into `~/.config/`. Copy `starship.toml`
+markdownlint, nvim, waybar, and wofi) into `~/.config/`. Copy `starship.toml`
 there too. Merge `.config/` into `~/.config/` and `.local/` into `~/.local/`.
 See `bash/README.md` for the shell symlinks.
 
@@ -20,13 +20,14 @@ Waybar. Install `dunst/dunstrc.base` with it. See `green-static/README.md` for
 manual controls and Firefox setup. The saved theme files provide the initial
 appearance; the switcher updates them when toggled.
 
-The OpenCode directory remains a separately sanitized snapshot; see
-`opencode/README.md` for credentials and authentication setup. Live account
-configuration, caches, histories, and backup files are not part of this sync.
+Live account configuration, caches, histories, and backup files are not part of
+this sync.
 
-`.claude/` holds the Claude Code Pikmin notification hook. Merge
+`.claude/` holds the Claude Code hooks: Pikmin notification sounds, and a SessionStart hook that loads the hyrule wiki's `guidelines/` notes and each wiki's top-level index into every session. Skills live in a separate repo. Merge
 `settings.hooks.json` into `~/.claude/settings.json`, and copy `hooks/` to
 `~/.claude/hooks/`. The sound pack is not tracked: install the `pikmin` OpenPeon
 pack to `~/.claude/hooks/pikmin/packs/pikmin`. The Waybar `custom/claude-sounds` module
 (`waybar/claude_sounds.sh`) mutes and unmutes those sounds by toggling the
 `~/.claude/hooks/pikmin/muted` flag file, which is runtime state and not tracked.
+
+The Waybar `custom/wiki-sync` module shows when the knowledge wikis last synced and, on a conflict, opens the conflicted notes in nvim on click (right-click: Claude). It needs `wiki-sync` from the private scripts repo.
