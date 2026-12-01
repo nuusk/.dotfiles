@@ -32,20 +32,20 @@
     mouse_middle_click = do_action
     mouse_right_click = close_all
 
-    format = "<span foreground='#c4a0ff'><b>%s</b></span>\n<span foreground='#80ffcc'>%b</span>"
+    format = "<span foreground='#d7ad70'><b>%s</b></span>\n<span foreground='#80ffcc'>%b</span>"
 
 [urgency_low]
     background = "#0a0e17"
     foreground = "#5ea488"
     frame_color = "#0d3326"
-    highlight = "#c4a0ff"
+    highlight = "#d7ad70"
     timeout = 4
 
 [urgency_normal]
     background = "#0a0e17"
     foreground = "#80ffcc"
-    frame_color = "#c4a0ff38"
-    highlight = "#c4a0ff"
+    frame_color = "#d7ad7038"
+    highlight = "#d7ad70"
     timeout = 7
 
 [urgency_critical]

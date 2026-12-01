@@ -1,1 +1,1 @@
-return { "rgba(c4a0ffaa)", "rgba(edb0ffaa)" }
+return { "rgba(d7ad70aa)", "rgba(8da9c4aa)" }

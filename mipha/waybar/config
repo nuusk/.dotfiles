@@ -43,8 +43,9 @@
         "exec": "dunst_toggle",
         "return-type": "json",
         "interval": 5,
-        "on-click": "dunst_toggle toggle",
-        "exec-on-event": true
+        "signal": 11,
+        "on-click": "dunst_toggle toggle; pkill -RTMIN+11 waybar",
+        "exec-on-event": false
     },
 
     "custom/claude-sounds": {
