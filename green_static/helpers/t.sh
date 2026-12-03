@@ -147,25 +147,42 @@ rows() {
   return 0
 }
 
-worktree_for() {
-  local id="$1" root="$HOME/code/${repo[$id]}" b="${branch[$id]}" path
-  [ -d "$root" ] || { echo "t: repo not found: $root" >&2; return 1; }
-  [ -n "$b" ] || { echo "$root"; return; }
-  path="$(git -C "$root" worktree list --porcelain | awk -v b="refs/heads/$b" '
-    $1=="worktree" {p=substr($0,10)} $1=="branch" && $2==b {print p; exit}')"
-  [ -z "$path" ] || { echo "$path"; return; }
-  path="$HOME/worktrees/${repo[$id]}/$b"
-  # The task's worktree may have another branch checked out by now, for example the next PR of a stack.
-  git -C "$root" worktree list --porcelain | grep -qxF "worktree $path" && { echo "$path"; return; }
-  mkdir -p "$(dirname "$path")"
+add_worktree() {
+  local root="$1" path="$2" b="$3"
   if git -C "$root" show-ref --verify --quiet "refs/heads/$b"; then
-    git -C "$root" worktree add "$path" "$b" >&2
+    git -C "$root" worktree add "$path" "$b" >&2 ||
+      # Git refuses a branch it thinks is checked out elsewhere; the lookup in worktree_for already ruled that out.
+      git -C "$root" worktree add --force "$path" "$b" >&2
   elif git -C "$root" show-ref --verify --quiet "refs/remotes/origin/$b"; then
     git -C "$root" worktree add --track -b "$b" "$path" "origin/$b" >&2
   else
     git -C "$root" worktree add -b "$b" "$path" >&2
-  fi || { echo "t: could not create worktree for $b" >&2; return 1; }
-  echo "$path"
+  fi
+}
+
+worktree_for() {
+  local id="$1" root="$HOME/code/${repo[$id]}" b="${branch[$id]}" path list i candidate
+  [ -d "$root" ] || { echo "t: repo not found: $root" >&2; return 1; }
+  [ -n "$b" ] || { echo "$root"; return; }
+  # Drops worktrees whose directories are gone, so they don't block their branch or path.
+  git -C "$root" worktree prune 2>/dev/null
+  # Read the whole list first: piping it into grep -q under pipefail fails at random when git gets SIGPIPE.
+  list="$(git -C "$root" worktree list --porcelain)"
+  path="$(awk -v b="refs/heads/$b" '$1=="worktree" {p=substr($0,10)} $1=="branch" && $2==b {print p; exit}' <<<"$list")"
+  [ -z "$path" ] || { echo "$path"; return; }
+  path="$HOME/worktrees/${repo[$id]}/$b"
+  # The task's worktree may have another branch checked out by now, for example the next PR of a stack.
+  grep -qxF "worktree $path" <<<"$list" && { echo "$path"; return; }
+  mkdir -p "$(dirname "$path")"
+  # A leftover directory that isn't a worktree takes the path, so use the next free one.
+  candidate="$path"
+  for ((i = 2; ; i++)); do
+    [ -e "$candidate" ] && [ -n "$(ls -A "$candidate" 2>/dev/null)" ] || break
+    candidate="$path-$i"
+  done
+  [ "$candidate" = "$path" ] || echo "t: $path is in use but is not a worktree; using $candidate" >&2
+  add_worktree "$root" "$candidate" "$b" || { echo "t: could not create worktree for $b" >&2; return 1; }
+  echo "$candidate"
 }
 
 focus_session() {
